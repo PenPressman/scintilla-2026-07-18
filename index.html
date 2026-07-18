@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Spark Stacker</title>
+    <style>
+      :root {
+        --panel: rgba(255, 255, 255, 0.06);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: radial-gradient(circle at 50% 20%, #1a2145, #070a18 70%);
+        color: #eaf0ff;
+        font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        text-shadow: 0 0 18px rgba(150, 190, 255, 0.6);
+      }
+      .tagline { margin: -6px 0 2px; font-size: 13px; opacity: 0.7; }
+      .hud {
+        display: flex;
+        gap: 10px;
+        width: 340px;
+        max-width: 92vw;
+      }
+      .chip {
+        flex: 1;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      .chip .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.6;
+      }
+      .chip .value { font-size: 20px; font-weight: 700; }
+      .chip .value.small { font-size: 15px; text-transform: capitalize; }
+      .stage {
+        position: relative;
+        width: 340px;
+        max-width: 92vw;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        cursor: crosshair;
+        touch-action: none;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(7, 10, 24, 0.82);
+        border-radius: 16px;
+        backdrop-filter: blur(2px);
+      }
+      .overlay.hidden { display: none; }
+      .overlay h2 { margin: 0; font-size: 24px; }
+      .overlay p { margin: 0; opacity: 0.8; }
+      button {
+        font: inherit;
+        font-weight: 700;
+        color: #0b1026;
+        background: linear-gradient(180deg, #ffe08a, #ffb454);
+        border: none;
+        border-radius: 999px;
+        padding: 10px 22px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255, 160, 60, 0.4);
+      }
+      button:active { transform: translateY(1px); }
+      .help { font-size: 12px; opacity: 0.6; max-width: 340px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1>Spark Stacker</h1>
+    <div class="tagline">drop sparks &middot; matching ones fuse into stars</div>
+
+    <div class="hud">
+      <div class="chip">
+        <div class="label">Score</div>
+        <div class="value" id="score">0</div>
+      </div>
+      <div class="chip">
+        <div class="label">Next</div>
+        <div class="value small" id="next-body">spark</div>
+      </div>
+      <div class="chip">
+        <div class="label">Best</div>
+        <div class="value" id="best">0</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="well" width="340" height="520"></canvas>
+      <div class="overlay hidden" id="overlay">
+        <h2>The well overflowed!</h2>
+        <p>Final score: <strong id="final-score">0</strong></p>
+        <button id="restart">Play again</button>
+      </div>
+    </div>
+
+    <div class="help">
+      Move to aim, click / tap / press Space to drop. Keep everything below the
+      red line. spark &rarr; ember &rarr; star &rarr; planet &rarr; sun &rarr;
+      galaxy &rarr; cosmos.
+    </div>
+
+    <script src="physics.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
